@@ -1,0 +1,243 @@
+:root {
+    --rosa-paste: #FFC7DE;
+    --lavanda-suave: #d0bdec;
+    --azul-bebe: #CFE9FF;
+    --borda-forte: #A6032F;
+    --branco-gelo: #F8F8FF;
+    --champagne-claro: #EBD6C2;
+    --serif-display-font: 'Playfair Display', Georgia, serif;
+    --serif-body-font: 'Lora', 'Times New Roman', serif;
+    --sans-font: 'Poppins', Helvetica, Arial, sans-serif;
+}
+
+body {
+
+    background-color: #F2D272;
+    color: white;
+    font-family: var(--sans-font);
+    margin: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.top-bar {
+    font-family: var(--sans-font);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 30px 40px;
+    position: relative;
+    z-index: 10;
+    background-color: transparent;
+    border-radius: 50px;
+    margin: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo-link {
+    text-decoration: none;
+    display: block;
+    transition: opacity 0.3s;
+}
+
+.logo-link:hover {
+    opacity: 0.8;
+}
+
+.logo-image {
+    height: 80px;
+    width: auto;
+}
+
+.standard-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 50px;
+}
+
+.standard-nav a {
+    text-decoration: none;
+    font-family: var(--sans-font);
+    font-size: 20px;
+    font-weight: 500;
+    color: white;
+    transition: color 0.3s;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.standard-nav a:hover,
+.standard-nav a.is-active-nav {
+    color: white;
+
+}
+
+fundo-lyrics {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.lyrics-line {
+    position: absolute;
+    white-space: nowrap;
+    font-family: Poppins, sans-serif;
+    font-size: 10vw;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.315);
+    text-transform: uppercase;
+    animation: scroll-lyrics linear infinite;
+}
+
+@keyframes scroll-lyrics {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* ...existing code... */
+.container {
+    max-width: 1200px;
+    margin: 90px auto 40px auto;
+    padding: 0 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.container img {
+    width: 600%;
+    height: auto;
+    max-height: 900px;
+    display: block;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.container img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.02);
+}
+
+.container-ingressos {
+    display: flex;
+    flex-wrap: wrap;
+    /* Permite quebra de linha */
+    justify-content: center;
+    /* Centraliza os cards */
+    gap: 100px;
+    /* Espaço entre os cards */
+    margin: 100px auto;
+    max-width: 1400px;
+    /* Limita a largura total */
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.card-ingresso {
+    background-color: #fff;
+    border: 2px dashed #333;
+    border-radius: 10px;
+    width: 300px;
+    /* Tamanho fixo para caber 4 por linha */
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    margin: 0;
+}
+
+.card-ingresso::before,
+.card-ingresso::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #f2f2f2;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.card-ingresso::before {
+    left: -10px;
+}
+
+.card-ingresso::after {
+    right: -10px;
+}
+
+.imagem-ingresso {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.titulo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--rosa-paste);
+    margin-bottom: 10px;
+}
+
+.titulo a {
+    text-decoration: none;
+    color: var(--rosa-paste);
+}
+
+.info {
+    font-size: 1em;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.data {
+    font-weight: bold;
+    color: #333;
+}
+
+.imagem-ingresso {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+
+footer {
+    font-size: 200%;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--footer-height);
+    min-height: var(--footer-height);
+    text-align: center;
+    padding: 12px 20px;
+    background-color: transparent;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    width: 100%;
+    font-family: var(--sans-font);
+    margin-top: 0;
+    box-sizing: border-box;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+}
